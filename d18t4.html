@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .booking-display {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .travelers-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .travelers-input input {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .booking-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid #1a2a6c;
+        }
+        
+        .booking-card h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .booking-details {
+            margin-bottom: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .receipt {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px dashed #1a2a6c;
+        }
+        
+        .receipt h3 {
+            text-align: center;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .receipt-content {
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        
+        .hotel-section {
+            background: linear-gradient(to right, #fdbb2d, #b21f1f);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .flight-section {
+            background: linear-gradient(to right, #1a2a6c, #4a6fc9);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .no-hotel {
+            background: #f0f0f0;
+            color: #777;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .booking-form {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Travel Booking System</h1>
+            <p class="subtitle">Book your flights and hotels with ease</p>
+        </header>
+        
+        <div class="content">
+            <div class="booking-form">
+                <h2>Create Your Booking</h2>
+                
+                <div class="form-group">
+                    <label for="flightNumber">Flight Number</label>
+                    <input type="text" id="flightNumber" placeholder="e.g., AA1234" value="UA789">
+                </div>
+                
+                <div class="form-group">
+                    <label for="airline">Airline</label>
+                    <input type="text" id="airline" placeholder="e.g., United Airlines" value="United Airlines">
+                </div>
+                
+                <div class="form-group">
+                    <label for="departure">Departure City</label>
+                    <input type="text" id="departure" placeholder="e.g., New York" value="New York">
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination">Destination City</label>
+                    <input type="text" id="destination" placeholder="e.g., Los Angeles" value="Los Angeles">
+                </div>
+                
+                <div class="form-group">
+                    <label for="departureDate">Departure Date</label>
+                    <input type="date" id="departureDate" value="2023-12-15">
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="includeHotel" checked>
+                    <label for="includeHotel">Include Hotel Booking</label>
+                </div>
+                
+                <div id="hotelFields">
+                    <div class="form-group">
+                        <label for="hotelName">Hotel Name</label>
+                        <input type="text" id="hotelName" placeholder="e.g., Grand Plaza Hotel" value="Grand Plaza Hotel">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hotelCity">Hotel City</label>
+                        <input type="text" id="hotelCity" placeholder="e.g., Los Angeles" value="Los Angeles">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkInDate">Check-in Date</label>
+                        <input type="date" id="checkInDate" value="2023-12-15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkOutDate">Check-out Date</label>
+                        <input type="date" id="checkOutDate" value="2023-12-20">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Travelers</label>
+                    <div class="travelers-input">
+                        <input type="text" id="traveler1" placeholder="Traveler 1" value="John Doe">
+                        <button type="button" id="addTraveler">+</button>
+                    </div>
+                    <div id="additionalTravelers"></div>
+                </div>
+                
+                <button id="createBooking">Create Booking</button>
+                <button id="generateReceipt">Generate Receipt</button>
+            </div>
+            
+            <div class="booking-display">
+                <h2>Your Booking Details</h2>
+                <div class="booking-card">
+                    <h3>Flight Information</h3>
+                    <div class="flight-section">
+                        <div class="detail-row">
+                            <span class="detail-label">Flight Number:</span>
+                            <span id="displayFlightNumber">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Airline:</span>
+                            <span id="displayAirline">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Route:</span>
+                            <span id="displayRoute">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Date:</span>
+                            <span id="displayFlightDate">-</span>
+                        </div>
+                    </div>
+                    
+                    <h3>Hotel Information</h3>
+                    <div id="hotelInfo">
+                        <div class="no-hotel">No hotel booked</div>
+                    </div>
+                    
+                    <h3>Travelers</h3>
+                    <div class="booking-details">
+                        <div id="displayTravelers">-</div>
+                    </div>
+                </div>
+                
+                <div class="receipt">
+                    <h3>Booking Confirmation Receipt</h3>
+                    <div class="receipt-content" id="receiptContent">
+                        Your receipt will appear here after generating.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Booking object
+        let booking = {
+            flight: {
+                flightNumber: "UA789",
+                airline: "United Airlines",
+                departure: "New York",
+                destination: "Los Angeles",
+                date: "2023-12-15"
+            },
+            hotel: {
+                name: "Grand Plaza Hotel",
+                city: "Los Angeles",
+                checkIn: "2023-12-15",
+                checkOut: "2023-12-20"
+            },
+            travelers: ["John Doe"]
+        };
+
+        // DOM elements
+        const includeHotelCheckbox = document.getElementById('includeHotel');
+        const hotelFields = document.getElementById('hotelFields');
+        const addTravelerButton = document.getElementById('addTraveler');
+        const additionalTravelers = document.getElementById('additionalTravelers');
+        const createBookingButton = document.getElementById('createBooking');
+        const generateReceiptButton = document.getElementById('generateReceipt');
+        
+        // Toggle hotel fields based on checkbox
+        includeHotelCheckbox.addEventListener('change', function() {
+            hotelFields.style.display = this.checked ? 'block' : 'none';
+            if (!this.checked) {
+                booking.hotel = null;
+                updateDisplay();
+            }
+        });
+
+        // Add traveler functionality
+        let travelerCount = 1;
+        addTravelerButton.addEventListener('click', function() {
+            travelerCount++;
+            const newTravelerInput = document.createElement('div');
+            newTravelerInput.className = 'travelers-input';
+            newTravelerInput.innerHTML = `
+                <input type="text" id="traveler${travelerCount}" placeholder="Traveler ${travelerCount}">
+                <button type="button" class="removeTraveler">-</button>
+            `;
+            additionalTravelers.appendChild(newTravelerInput);
+            
+            // Add event listener to remove button
+            newTravelerInput.querySelector('.removeTraveler').addEventListener('click', function() {
+                additionalTravelers.removeChild(newTravelerInput);
+            });
+        });
+
+        // Function to add multiple travelers using rest parameter
+        function addTravelers(...names) {
+            booking.travelers.push(...names.filter(name => name.trim() !== ''));
+            updateDisplay();
+        }
+
+        // Create booking
+        createBookingButton.addEventListener('click', function() {
+            // Get flight details
+            booking.flight = {
+                flightNumber: document.getElementById('flightNumber').value,
+                airline: document.getElementById('airline').value,
+                departure: document.getElementById('departure').value,
+                destination: document.getElementById('destination').value,
+                date: document.getElementById('departureDate').value
+            };
+            
+            // Get hotel details if included
+            if (includeHotelCheckbox.checked) {
+                booking.hotel = {
+                    name: document.getElementById('hotelName').value,
+                    city: document.getElementById('hotelCity').value,
+                    checkIn: document.getElementById('checkInDate').value,
+                    checkOut: document.getElementById('checkOutDate').value
+                };
+            } else {
+                booking.hotel = null;
+            }
+            
+            // Get travelers
+            booking.travelers = [document.getElementById('traveler1').value];
+            
+            // Get additional travelers
+            const additionalInputs = additionalTravelers.querySelectorAll('input');
+            additionalInputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    booking.travelers.push(input.value);
+                }
+            });
+            
+            updateDisplay();
+        });
+
+        // Update display with current booking details
+        function updateDisplay() {
+            // Object destructuring to get flightNumber and hotelName
+            const { flightNumber, airline, departure, destination, date } = booking.flight;
+            const hotelName = booking.hotel?.name; // Optional chaining
+            
+            // Update flight info
+            document.getElementById('displayFlightNumber').textContent = flightNumber;
+            document.getElementById('displayAirline').textContent = airline;
+            document.getElementById('displayRoute').textContent = `${departure} → ${destination}`;
+            document.getElementById('displayFlightDate').textContent = formatDate(date);
+            
+            // Update hotel info
+            const hotelInfo = document.getElementById('hotelInfo');
+            if (booking.hotel) {
+                hotelInfo.innerHTML = `
+                    <div class="hotel-section">
+                        <div class="detail-row">
+                            <span class="detail-label">Hotel Name:</span>
+                            <span>${booking.hotel.name}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Location:</span>
+                            <span>${booking.hotel.city}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Check-in:</span>
+                            <span>${formatDate(booking.hotel.checkIn)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Check-out:</span>
+                            <span>${formatDate(booking.hotel.checkOut)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                hotelInfo.innerHTML = '<div class="no-hotel">No hotel booked</div>';
+            }
+            
+            // Update travelers
+            document.getElementById('displayTravelers').textContent = booking.travelers.join(', ');
+        }
+
+        // Generate receipt using template literals
+        generateReceiptButton.addEventListener('click', function() {
+            // Use spread operator to merge flight and hotel into a single object
+            const mergedBooking = {
+                ...booking.flight,
+                ...booking.hotel
+            };
+            
+            // Object destructuring
+            const { flightNumber, airline, departure, destination, date } = booking.flight;
+            const hotelName = booking.hotel?.name; // Optional chaining
+            
+            // Generate receipt using template literals
+            const receipt = `
+TRAVEL BOOKING CONFIRMATION
+=============================
+
+FLIGHT DETAILS:
+---------------
+Flight: ${flightNumber}
+Airline: ${airline}
+Route: ${departure} to ${destination}
+Date: ${formatDate(date)}
+
+${booking.hotel ? `
+HOTEL DETAILS:
+--------------
+Hotel: ${hotelName}
+City: ${booking.hotel.city}
+Check-in: ${formatDate(booking.hotel.checkIn)}
+Check-out: ${formatDate(booking.hotel.checkOut)}
+` : `
+HOTEL DETAILS:
+--------------
+No hotel booking included
+`}
+
+TRAVELERS:
+----------
+${booking.travelers.map((traveler, index) => `${index + 1}. ${traveler}`).join('\n')}
+
+Thank you for booking with us!
+            `;
+            
+            document.getElementById('receiptContent').textContent = receipt;
+        });
+
+        // Helper function to format dates
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
